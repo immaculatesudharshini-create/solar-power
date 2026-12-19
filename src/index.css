@@ -1,0 +1,1089 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   SolarPulse AI — Soft Frosted Light Design Tokens
+   ========================================================= */
+:root {
+  /* Core Tokens */
+  --text: #14213d;
+  --text-primary: #14213d;
+  --text-secondary: #435373;
+  --muted: #6b7a99;
+  --text-muted: #6b7a99;
+
+  --amber: #f59e0b;
+  --amber-btn-a: #ffb547;
+  --amber-btn-b: #ff8232;
+  --amber-text: #a15800;
+  --amber-tint: rgba(245, 158, 11, 0.14);
+  --amber-border: rgba(245, 158, 11, 0.42);
+  --amber-glow: 0 8px 22px rgba(245, 148, 35, 0.32);
+
+  --blue: #4f7cff;
+  --blue-text: #2a54cc;
+  --blue-tint: rgba(79, 124, 255, 0.14);
+  --blue-border: rgba(79, 124, 255, 0.38);
+
+  --teal: #0daa94;
+  --teal-btn-a: #2de2c3;
+  --teal-btn-b: #1eaae6;
+  --teal-text: #067868;
+  --teal-tint: rgba(13, 170, 148, 0.14);
+  --teal-border: rgba(13, 170, 148, 0.4);
+  --teal-glow: 0 8px 22px rgba(30, 196, 195, 0.32);
+
+  --rose: #f0506e;
+  --rose-btn-a: #ff6b81;
+  --rose-btn-b: #ff8c64;
+  --rose-text: #b82946;
+  --rose-tint: rgba(240, 80, 110, 0.14);
+  --rose-border: rgba(240, 80, 110, 0.38);
+  --rose-glow: 0 8px 22px rgba(255, 107, 129, 0.32);
+
+  --violet: #7c5ce0;
+  --violet-tint: rgba(124, 92, 224, 0.12);
+  --violet-border: rgba(124, 92, 224, 0.34);
+
+  /* Surfaces */
+  --card: rgba(255, 255, 255, 0.75);
+  --card-hover: rgba(255, 255, 255, 0.88);
+  --inner-card: rgba(235, 243, 255, 0.7);
+  --inner-card-hover: rgba(226, 238, 255, 0.85);
+  --border: rgba(255, 255, 255, 0.95);
+  --border-navy: rgba(20, 33, 61, 0.12);
+  --shadow: 0 12px 32px rgba(60, 85, 140, 0.14);
+  --shadow-hover: 0 18px 40px rgba(60, 85, 140, 0.2);
+
+  /* Radii */
+  --radius-card: 32px;
+  --radius-inner: 26px;
+  --radius-sub: 20px;
+  --radius-pill: 9999px;
+
+  /* Spacing (8px scale) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-card: 28px;
+
+  /* Typography */
+  --font-sans: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 240ms;
+}
+
+/* =========================================================
+   Base & Ambient Soft Light Background
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+  background: linear-gradient(180deg, #fff9ee 0%, #e8f4ff 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Three blurred radial glows: peach top-left, mint bottom-right, periwinkle center */
+body::before {
+  background:
+    radial-gradient(600px circle at 5% 4%, rgba(255, 190, 100, 0.45), transparent 64%),
+    radial-gradient(700px circle at 95% 96%, rgba(120, 225, 205, 0.4), transparent 66%),
+    radial-gradient(620px circle at 50% 48%, rgba(150, 175, 255, 0.25), transparent 65%);
+}
+
+/* Subtle dot-grid overlay at ~3% opacity */
+body::after {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.45) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.03;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.48; transform: scale(0.84); }
+}
+
+@keyframes dischargeGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 80, 110, 0.3); }
+  50% { box-shadow: 0 0 14px 2px rgba(240, 80, 110, 0.22); }
+}
+
+.stagger-in { animation: fadeUpIn 520ms var(--ease-soft) both; }
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 60ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 180ms; }
+.stagger-5 { animation-delay: 240ms; }
+.stagger-6 { animation-delay: 300ms; }
+.stagger-7 { animation-delay: 360ms; }
+.stagger-8 { animation-delay: 420ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in,
+  .pulse-dot,
+  .chip-pulsing,
+  .live-dot {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   App Shell & Pill Header
+   ========================================================= */
+.app-shell {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) 56px;
+}
+
+.top-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 14px 24px;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--amber-btn-a) 0%, var(--amber-btn-b) 100%);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: var(--amber-glow);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.human-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0 14px;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.human-summary strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.greeting-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* =========================================================
+   Status Chips / Badges (14% tinted pills)
+   ========================================================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badge-sim {
+  background: var(--blue-tint);
+  color: var(--blue-text);
+  border-color: var(--blue-border);
+}
+
+.badge-live {
+  background: var(--teal-tint);
+  color: var(--teal-text);
+  border-color: var(--teal-border);
+}
+
+.badge-warn {
+  background: var(--amber-tint);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+}
+
+.badge-danger {
+  background: var(--rose-tint);
+  color: var(--rose-text);
+  border-color: var(--rose-border);
+}
+
+.badge-info {
+  background: var(--teal-tint);
+  color: var(--teal-text);
+  border-color: var(--teal-border);
+}
+
+.badge-neutral {
+  background: rgba(20, 33, 61, 0.06);
+  color: var(--text-secondary);
+  border-color: rgba(20, 33, 61, 0.14);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  animation: pulseSoft 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.chip-pulsing {
+  animation: dischargeGlow 2.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   Pill Gradient Buttons (Dark Navy Text on Light Gradients)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(20, 33, 61, 0.2);
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(60, 85, 140, 0.08);
+  transition: transform var(--dur-fast) var(--ease-soft),
+              background var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              box-shadow var(--dur-med) ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f5f9ff;
+  border-color: rgba(20, 33, 61, 0.32);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(60, 85, 140, 0.14);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--amber-btn-a) 0%, var(--amber-btn-b) 100%);
+  color: var(--text);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: var(--amber-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(90deg, #ffc362 0%, #ff934c 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(245, 148, 35, 0.42);
+}
+
+.btn-emerald,
+.btn-teal {
+  background: linear-gradient(90deg, var(--teal-btn-a) 0%, var(--teal-btn-b) 100%);
+  color: var(--text);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: var(--teal-glow);
+}
+
+.btn-emerald:hover:not(:disabled),
+.btn-teal:hover:not(:disabled) {
+  background: linear-gradient(90deg, #4cebd0 0%, #37baee 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(30, 196, 195, 0.42);
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, var(--rose-btn-a) 0%, var(--rose-btn-b) 100%);
+  color: #1e0b11;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: var(--rose-glow);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: linear-gradient(90deg, #ff8195 0%, #ff9d7b 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(255, 107, 129, 0.42);
+}
+
+.btn-glass {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid rgba(20, 33, 61, 0.2);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.78rem;
+}
+
+/* =========================================================
+   Frosted Glass Cards & Grids
+   ========================================================= */
+.card {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-card);
+  box-shadow: var(--shadow);
+  transition: transform var(--dur-med) var(--ease-soft),
+              box-shadow var(--dur-med) ease,
+              background var(--dur-med) ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  background: var(--card-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.52fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--space-3);
+}
+
+/* =========================================================
+   Top Stat KPI Cards
+   ========================================================= */
+.kpi-card {
+  overflow: hidden;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 3px;
+  border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+}
+
+.kpi-accent-amber { background: linear-gradient(90deg, var(--amber-btn-a), var(--amber-btn-b)); }
+.kpi-accent-blue { background: var(--blue); }
+.kpi-accent-teal { background: var(--teal); }
+.kpi-accent-rose { background: var(--rose); }
+
+.kpi-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.kpi-icon-bubble {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.kpi-icon-amber { background: var(--amber-tint); border-color: var(--amber-border); color: var(--amber-text); }
+.kpi-icon-blue { background: var(--blue-tint); border-color: var(--blue-border); color: var(--blue); }
+.kpi-icon-teal { background: var(--teal-tint); border-color: var(--teal-border); color: var(--teal); }
+.kpi-icon-rose { background: var(--rose-tint); border-color: var(--rose-border); color: var(--rose); }
+
+.kpi-value {
+  font-size: 2.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 10px 0 6px;
+  line-height: 1.12;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kpi-unit {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kpi-foot {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 33, 61, 0.1);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 380ms var(--ease-soft), background 320ms ease;
+}
+
+/* Circular Battery Ring Gauge */
+.ring-gauge {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.ring-gauge svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.ring-gauge-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* =========================================================
+   Large Pill Controls Bar
+   ========================================================= */
+.controls-pill-bar {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1.25fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.manual-input-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--inner-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.manual-input-pill input {
+  flex: 1;
+  min-width: 70px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.manual-input-pill:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px rgba(13, 170, 148, 0.2);
+}
+
+.auto-mgmt-pill {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--inner-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition: background var(--dur-med) ease, border-color var(--dur-med) ease;
+}
+
+.auto-mgmt-pill.active {
+  background: var(--teal-tint);
+  border-color: var(--teal-border);
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--inner-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Custom Light Pill Range Slider */
+input[type='range'].solar-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 33, 61, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].solar-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--amber-btn-a) 0%, var(--amber-btn-b) 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-soft);
+}
+
+input[type='range'].solar-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+input[type='range'].solar-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--amber-btn-a) 0%, var(--amber-btn-b) 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+  cursor: pointer;
+}
+
+/* =========================================================
+   Alerts / Warning Banners
+   ========================================================= */
+.alert-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 24px;
+  border-radius: var(--radius-inner);
+  margin-bottom: var(--space-2);
+  backdrop-filter: blur(14px);
+  border: 1px solid;
+  box-shadow: 0 8px 22px rgba(60, 85, 140, 0.1);
+}
+
+.alert-danger {
+  background: rgba(255, 232, 236, 0.88);
+  border-color: var(--rose-border);
+  color: #6e1529;
+}
+
+.alert-warn {
+  background: rgba(255, 244, 224, 0.9);
+  border-color: var(--amber-border);
+  color: #703b00;
+}
+
+/* =========================================================
+   Forms, Inputs & Selects (Pill-shaped)
+   ========================================================= */
+.input,
+.select {
+  background: #ffffff;
+  border: 1px solid rgba(20, 33, 61, 0.16);
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  padding: 8px 15px;
+  font-size: 0.84rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.select {
+  cursor: pointer;
+}
+
+textarea.input {
+  border-radius: 20px;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px rgba(13, 170, 148, 0.2);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Toggle Switch (Pill with smooth sliding white knob) */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
+}
+
+.switch-track {
+  width: 48px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 33, 61, 0.16);
+  position: relative;
+  transition: background var(--dur-med) ease, box-shadow var(--dur-med) ease;
+  flex-shrink: 0;
+}
+
+.switch-track.active {
+  background: linear-gradient(90deg, var(--teal-btn-a) 0%, var(--teal-btn-b) 100%);
+  box-shadow: 0 0 14px rgba(13, 170, 148, 0.42);
+}
+
+.switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  box-shadow: 0 2px 6px rgba(20, 33, 61, 0.22);
+  transition: transform var(--dur-med) var(--ease-soft);
+}
+
+.switch-track.active .switch-thumb {
+  transform: translateX(22px);
+}
+
+/* =========================================================
+   Telemetry Pill Readout Strip & Hover Tooltip
+   ========================================================= */
+.telemetry-readout-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(235, 241, 249, 0.85);
+  border: 1px solid rgba(20, 33, 61, 0.08);
+  font-size: 0.8rem;
+  color: var(--teal-text);
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 33, 61, 0.12);
+  box-shadow: 0 10px 26px rgba(60, 85, 140, 0.2);
+  font-size: 0.75rem;
+  color: var(--text);
+  z-index: 5;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Smart Recommendations Inner Pale-Blue Cards
+   ========================================================= */
+.rec-inner-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-inner);
+  background: var(--inner-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition: background var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.rec-inner-card:hover {
+  background: var(--inner-card-hover);
+  box-shadow: 0 8px 20px rgba(60, 85, 140, 0.1);
+}
+
+.rec-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--rose-tint);
+  border: 1px solid var(--rose-border);
+  color: var(--rose);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Tables & Event Items
+   ========================================================= */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 0.85rem;
+}
+
+table.data-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+table.data-table td {
+  padding: 12px 12px;
+  background: var(--inner-card);
+  vertical-align: middle;
+  color: var(--text);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+table.data-table td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px 0 0 18px;
+}
+
+table.data-table td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 0 18px 18px 0;
+}
+
+table.data-table tbody tr:hover td {
+  background: var(--inner-card-hover);
+}
+
+.event-item {
+  padding: 13px 16px;
+  border-radius: var(--radius-sub);
+  background: var(--inner-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.segmented-pill {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--inner-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================================
+   Scrollbar
+   ========================================================= */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 33, 61, 0.18);
+  border-radius: var(--radius-pill);
+}
+
+/* =========================================================
+   Modal
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 33, 61, 0.35);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-card);
+  padding: var(--space-card);
+  box-shadow: 0 24px 64px rgba(40, 65, 120, 0.25);
+  color: var(--text);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 1180px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .controls-pill-bar {
+    grid-template-columns: 1fr;
+    border-radius: var(--radius-card);
+    padding: 18px;
+  }
+  .main-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .top-header {
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-shell {
+    padding: 14px 14px 40px;
+  }
+  .card {
+    padding: 20px;
+    border-radius: 28px;
+  }
+  .kpi-value {
+    font-size: 1.75rem;
+  }
+}
